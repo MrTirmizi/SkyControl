@@ -8,7 +8,7 @@ st.title("Welcome to My AI Assistant")
 # 2. Securely get your API Key (We will set this in the Cloud dashboard later)
 api_key = st.secrets["GEMINI_API_KEY"]
 genai.configure(api_key=api_key)
-model = genai.GenerativeModel("gemini-1.5-flash")
+model = genai.GenerativeModel("gemini-2.5-flash")
 
 # 3. Initialize Chat History
 if "messages" not in st.session_state:
