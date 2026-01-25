@@ -6,7 +6,7 @@ import google.generativeai as genai
 st.set_page_config(page_title="Tira | Your Space to Talk", page_icon="🌙")
 st.title("🌙 Tira")
 with st.sidebar:
-    st.image("https://cdn-icons-png.flaticon.com/512/2040/2040946.png", width=100) # A simple heart icon
+    st.image("blob:https://sora.chatgpt.com/7b040645-8afc-44bd-9270-3c01a23491f6", width=100) # A simple heart icon
     st.title("About Tira")
     st.write("Tira is an AI companion designed for emotional support.")
     st.divider()
