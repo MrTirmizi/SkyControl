@@ -5,6 +5,15 @@ import google.generativeai as genai
 # Change the title and icon at the top of your code
 st.set_page_config(page_title="Tira | Your Space to Talk", page_icon="🌙")
 st.title("🌙 Tira")
+with st.sidebar:
+    st.image("https://cdn-icons-png.flaticon.com/512/2040/2040946.png", width=100) # A simple heart icon
+    st.title("About Kindred")
+    st.write("Kindred is an AI companion designed for emotional support.")
+    st.divider()
+    st.caption("**Disclaimer:** I am an AI, not a licensed therapist. If you are in a medical or mental health emergency, please seek professional help immediately.")
+    if st.button("Clear Conversation"):
+        st.session_state.messages = []
+        st.rerun()
 st.caption("A quiet space for your thoughts. How are you feeling today?")
 
 # 2. Securely get your API Key (We will set this in the Cloud dashboard later)
@@ -56,3 +65,36 @@ if prompt := st.chat_input("How can I help you today?"):
             error_msg = "I'm sorry, I can't fulfill that request right now (I'm a text-based assistant and cannot create images or access restricted content)."
             st.info(error_msg)
             st.session_state.messages.append({"role": "assistant", "content": error_msg})
+
+# 1. Define safety resources
+CRISIS_RESOURCES = """
+---
+**I'm hearing that you're going through a really tough time.** Please know that you're not alone. 
+If you're in immediate danger, please reach out to someone who can help:
+* **Emergency:** Call 911 (or your local emergency number)
+* **Crisis Text Line:** Text HOME to 741741
+* **National Suicide Prevention Lifeline:** Call or text 988
+"""
+
+# 2. Keywords to watch for
+crisis_keywords = ["hurt myself", "suicide", "end it all", "kill myself", "want to die"]
+
+# 3. Updated Chat Input
+if prompt := st.chat_input("How are you feeling today?"):
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    with st.chat_message("assistant"):
+        # Check for crisis keywords first
+        if any(key in prompt.lower() for key in crisis_keywords):
+            st.error(CRISIS_RESOURCES)
+            st.session_state.messages.append({"role": "assistant", "content": "RESOURCE_SHOWN"})
+        
+        try:
+            response = model.generate_content(prompt)
+            if response.text:
+                st.markdown(response.text)
+                st.session_state.messages.append({"role": "assistant", "content": response.text})
+        except Exception as e:
+            st.info("I'm here to listen, but I'm having a little trouble connecting. Can you tell me more?")
