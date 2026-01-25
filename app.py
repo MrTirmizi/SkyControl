@@ -2,8 +2,8 @@ import streamlit as st
 import google.generativeai as genai
 
 # 1. Setup the Page
-st.set_page_config(page_title="My Custom AI", page_icon="🤖")
-st.title("Welcome to My AI Assistant")
+st.set_page_config(page_title="Tira", page_icon="🤖")
+st.title("Hey! I'm Tira.")
 
 # 2. Securely get your API Key (We will set this in the Cloud dashboard later)
 api_key = st.secrets["GEMINI_API_KEY"]
