@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATC | Airport Operations</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✈</div><div><b>SKYCONTROL</b><small>AIRPORT OPERATIONS</small></div></div>
+    <div class="side-label">WORKSPACE</div><a class="nav active">▦ &nbsp; Operations Overview</a><a class="nav">◉ &nbsp; Flight Management</a><a class="nav">▤ &nbsp; Activity Log</a>
+    <div class="sidebar-bottom"><span class="pulse"></span> SIMULATION MODE <small>Educational environment</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">AIR TRAFFIC CONTROL / LIVE SIMULATION</div><h1>Operations Overview</h1></div><div class="top-right"><span class="clock-label">SIMULATION TIME</span><strong id="clock">T+000</strong><span class="live"><i></i> LIVE</span></div></header>
+    <section class="stats">
+      <article class="stat"><span>Total flights</span><strong id="total">0</strong><small>Registered in simulation</small></article>
+      <article class="stat"><span>Awaiting landing</span><strong id="waiting">0</strong><small>In priority queue</small></article>
+      <article class="stat"><span>Landed</span><strong id="landed">0</strong><small>On ground / servicing</small></article>
+      <article class="stat alert-stat"><span>Active emergencies</span><strong id="emergencies">0</strong><small>Priority handling required</small></article>
+    </section>
+    <section class="upper-grid">
+      <article class="panel runway-panel"><div class="panel-head"><div><div class="eyebrow">RUNWAY 01</div><h2>Runway status</h2></div><span id="runwayBadge" class="status-badge free">AVAILABLE</span></div>
+        <div class="runway-visual"><div class="runway-lights"></div><div class="runway-strip"><div class="runway-number">01</div><div class="centerline"></div><div class="plane" id="plane">✈</div><div class="runway-number">19</div></div><div class="runway-lights"></div></div>
+        <div class="runway-meta"><div><span>Aircraft</span><b id="runwayFlight">None</b></div><div><span>Operation</span><b id="runwayOperation">Standby</b></div><div><span>Time remaining</span><b id="runwayRemaining">—</b></div></div>
+      </article>
+      <article class="panel controls-panel"><div class="panel-head"><div><div class="eyebrow">SIMULATION CONTROLS</div><h2>Control tower</h2></div><span class="control-icon">⌁</span></div>
+        <p class="muted">Advance the simulation minute by minute or let it run automatically.</p>
+        <div class="control-buttons"><button class="primary" id="tickBtn">▶ &nbsp; Advance 1 minute</button><button class="secondary" id="autoBtn">Start auto-run</button><button class="quiet" id="resetBtn">↻ Reset simulation</button></div>
+        <div class="speed-row"><label for="speed">Auto-run speed</label><select id="speed"><option value="1800">Slow</option><option value="1000" selected>Normal</option><option value="450">Fast</option></select></div>
+        <div class="note">1 simulation tick = 1 minute. Landing takes 3 minutes; take-off takes 2 minutes.</div>
+      </article>
+    </section>
+    <section class="lower-grid">
+      <article class="panel flights-panel"><div class="panel-head"><div><div class="eyebrow">AIRCRAFT TRACKING</div><h2>Flight status board</h2></div><span class="count" id="flightCount">0 FLIGHTS</span></div>
+        <div class="table-wrap"><table><thead><tr><th>FLIGHT</th><th>FUEL</th><th>PRIORITY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="flightRows"><tr><td colspan="5" class="empty">No flights yet.</td></tr></tbody></table></div>
+      </article>
+      <article class="panel add-panel"><div class="panel-head"><div><div class="eyebrow">FLIGHT INTAKE</div><h2>Register aircraft</h2></div></div>
+        <form id="flightForm"><label>Flight ID<input id="flightId" placeholder="e.g. PK808" maxlength="12" required></label><div class="form-row"><label>Fuel (minutes)<input id="fuel" type="number" min="1" max="600" value="45" required></label><label>Priority<select id="priority"><option value="NORMAL">Normal</option><option value="VIP">VIP</option><option value="LOW_FUEL">Low fuel</option><option value="MEDICAL">Medical</option></select></label></div><button class="primary full">＋ Add incoming flight</button></form>
+        <div class="divider"></div><div class="eyebrow">PRIORITY ORDER</div><div class="priority-list"><span><b class="dot medical"></b> Medical <strong>01</strong></span><span><b class="dot fuel"></b> Low fuel <strong>02</strong></span><span><b class="dot vip"></b> VIP <strong>03</strong></span><span><b class="dot normal"></b> Normal <strong>04</strong></span></div>
+      </article>
+    </section>
+    <section class="panel log-panel"><div class="panel-head"><div><div class="eyebrow">SYSTEM EVENTS</div><h2>Activity log</h2></div><span class="count">LATEST 100 EVENTS</span></div><div id="eventLog" class="event-log"><div class="empty">Simulation events will appear here.</div></div></section>
+    <footer>SKYCONTROL SIMULATOR <span>For coursework and demonstration only · Not for real-world air traffic control</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="static/preview.js"></script>
+</body></html>
